@@ -3,494 +3,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Una guía visual y sencilla para entender las reglas básicas del fútbol.">
-    <meta name="theme-color" content="#f5f4ee">
-    <title>El juego en claro — Reglas del fútbol</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Reglas básicas del fútbol</title>
     <style>
-        :root {
-            color-scheme: light;
-            --ink: #17231e;
-            --muted: #65716a;
-            --green: #1d5b3e;
-            --lime: #d7f36a;
-            --paper: #f5f4ee;
-            --line: #dedfd6;
-            --white: #fff;
-            --font-body: "DM Sans", sans-serif;
-            --font-display: "Space Grotesk", sans-serif;
-        }
-
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
         body {
-            margin: 0;
-            background: var(--paper);
-            color: var(--ink);
-            font-family: var(--font-body);
-            -webkit-font-smoothing: antialiased;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+            color: #222;
+            background: #f5f7f2;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
         }
-        a { color: inherit; }
-        .shell { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
-        .topbar {
-            height: 82px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid var(--line);
-        }
-        .brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 11px;
-            color: var(--ink);
-            font-family: var(--font-display);
-            font-size: 15px;
-            font-weight: 700;
-            letter-spacing: -.04em;
-            text-decoration: none;
-        }
-        .brand-mark {
-            width: 31px;
-            height: 31px;
-            display: grid;
-            place-items: center;
-            border-radius: 50%;
-            background: var(--green);
-            color: var(--lime);
-        }
-        .brand-mark svg { width: 17px; height: 17px; }
-        .nav { display: flex; align-items: center; gap: 32px; }
-        .nav a {
-            color: #48534c;
-            font-size: 13px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: color .2s ease;
-        }
-        .nav a:hover { color: var(--green); }
-        .nav .nav-cta {
-            padding: 11px 16px;
-            border: 1px solid #c9cdc3;
-            border-radius: 999px;
-            color: var(--ink);
-        }
-
-        .hero {
-            display: grid;
-            grid-template-columns: 1fr .94fr;
-            align-items: center;
-            gap: 72px;
-            padding-block: 74px 79px;
-        }
-        .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            color: var(--green);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: .13em;
-            text-transform: uppercase;
-        }
-        .eyebrow::before {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #8eae38;
-            content: "";
-        }
-        h1, h2, h3, p { margin-top: 0; }
-        h1 {
-            max-width: 580px;
-            margin: 19px 0 18px;
-            font-family: var(--font-display);
-            font-size: clamp(52px, 6.1vw, 78px);
-            font-weight: 600;
-            letter-spacing: -.075em;
-            line-height: .99;
-        }
-        h1 span { color: var(--green); }
-        .hero-copy {
-            max-width: 445px;
-            margin-bottom: 27px;
-            color: var(--muted);
-            font-size: 16px;
-            line-height: 1.75;
-        }
-        .hero-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 14px 19px;
-            border-radius: 999px;
-            background: var(--green);
-            color: var(--white);
-            font-size: 13px;
-            font-weight: 700;
-            text-decoration: none;
-            transition: background .2s ease, transform .2s ease;
-        }
-        .hero-link:hover { transform: translateY(-2px); background: #13462e; }
-        .hero-link svg { width: 15px; height: 15px; }
-        .hero-visual {
-            position: relative;
-            min-height: 418px;
-            overflow: hidden;
-            border-radius: 8px 8px 95px 8px;
-            background: #294536;
-        }
-        .hero-visual::after {
-            position: absolute;
-            inset: 45% 0 0;
-            background: linear-gradient(transparent, rgb(9 26 17 / 62%));
-            content: "";
-        }
-        .hero-visual img { width: 100%; height: 100%; position: absolute; object-fit: cover; }
-        .photo-note {
-            position: absolute;
-            z-index: 1;
-            right: 24px;
-            bottom: 23px;
-            left: 25px;
-            display: flex;
-            align-items: end;
-            justify-content: space-between;
-            color: white;
-        }
-        .photo-note strong {
-            display: block;
-            margin-bottom: 3px;
-            font-family: var(--font-display);
-            font-size: 18px;
-            letter-spacing: -.03em;
-        }
-        .photo-note span { color: rgb(255 255 255 / 77%); font-size: 11px; }
-        .photo-index {
-            display: grid;
-            width: 43px;
-            height: 43px;
-            place-items: center;
-            border: 1px solid rgb(255 255 255 / 50%);
-            border-radius: 50%;
-            font-size: 11px;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            padding-block: 24px;
-            border-top: 1px solid var(--line);
-            border-bottom: 1px solid var(--line);
-        }
-        .stat { padding-left: 29px; border-left: 1px solid var(--line); }
-        .stat:first-child { padding-left: 0; border-left: 0; }
-        .stat strong {
-            display: block;
-            margin-bottom: 3px;
-            font-family: var(--font-display);
-            font-size: 26px;
-            font-weight: 600;
-            letter-spacing: -.06em;
-        }
-        .stat span { color: var(--muted); font-size: 11px; }
-
-        .rules-section { padding-block: 90px 99px; }
-        .section-heading {
-            display: flex;
-            align-items: end;
-            justify-content: space-between;
-            gap: 30px;
-            margin-bottom: 32px;
-        }
-        .section-heading h2 {
-            margin: 11px 0 0;
-            font-family: var(--font-display);
-            font-size: clamp(36px, 4vw, 48px);
-            font-weight: 600;
-            letter-spacing: -.07em;
-        }
-        .section-heading > p { max-width: 340px; margin-bottom: 3px; color: var(--muted); font-size: 13px; line-height: 1.7; }
-        .rule-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
-        .rule-card {
-            min-height: 329px;
-            overflow: hidden;
-            border: 1px solid var(--line);
-            border-radius: 7px;
-            background: var(--white);
-        }
-        .rule-image { position: relative; height: 165px; overflow: hidden; background: #dce5d6; }
-        .rule-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
-        .rule-card:hover .rule-image img { transform: scale(1.04); }
-        .rule-number {
-            position: absolute;
-            top: 13px;
-            left: 14px;
-            padding: 6px 9px;
-            border-radius: 999px;
-            background: var(--lime);
-            color: var(--ink);
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: .07em;
-        }
-        .rule-text { padding: 18px 19px 20px; }
-        .rule-text h3 {
-            margin-bottom: 7px;
-            font-family: var(--font-display);
-            font-size: 19px;
-            font-weight: 600;
-            letter-spacing: -.04em;
-        }
-        .rule-text p { margin-bottom: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
-
-        .offside {
-            display: grid;
-            grid-template-columns: .9fr 1.1fr;
-            overflow: hidden;
+        header { text-align: center; }
+        h1 { color: #17633c; }
+        h2 { color: #17633c; }
+        .hero-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
             border-radius: 8px;
-            background: #173c2b;
-            color: white;
         }
-        .offside-copy { padding: 49px 44px; }
-        .offside-copy .eyebrow { color: var(--lime); }
-        .offside-copy h2 {
-            max-width: 390px;
-            margin: 15px 0 13px;
-            font-family: var(--font-display);
-            font-size: clamp(34px, 4vw, 45px);
-            font-weight: 600;
-            letter-spacing: -.07em;
-            line-height: 1.04;
-        }
-        .offside-copy p { max-width: 400px; margin-bottom: 0; color: rgb(255 255 255 / 73%); font-size: 13px; line-height: 1.8; }
-        .offside-visual { position: relative; min-height: 296px; overflow: hidden; }
-        .offside-visual img { position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: .76; }
-        .offside-visual::after { position: absolute; inset: 0; background: linear-gradient(90deg, #173c2b 0%, transparent 62%); content: ""; }
-        .field-diagram {
-            position: absolute;
-            z-index: 1;
-            right: 11%;
-            bottom: 14%;
-            width: 48%;
-            height: 56%;
-            border: 1px solid rgb(255 255 255 / 70%);
-            border-radius: 2px;
-        }
-        .field-diagram::before { position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px solid rgb(255 255 255 / 70%); content: ""; }
-        .field-diagram::after { position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; border: 1px solid rgb(255 255 255 / 70%); border-radius: 50%; transform: translate(-50%, -50%); content: ""; }
-        .field-line { position: absolute; top: 24%; right: 20%; bottom: 24%; border-left: 2px dashed var(--lime); }
-        .field-dot { position: absolute; top: 48%; left: 34%; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); }
-        .field-dot::after { position: absolute; top: -1px; left: 77px; width: 8px; height: 8px; border-radius: 50%; background: white; content: ""; }
-
-        .fair-play {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 30px;
-            margin-block: 25px 79px;
-            padding: 23px 26px;
-            border: 1px solid var(--line);
-            border-radius: 7px;
-            background: #eeeee7;
-        }
-        .fair-play div { display: flex; align-items: center; gap: 14px; }
-        .fair-icon {
-            flex: 0 0 auto;
+        .rules {
             display: grid;
-            width: 39px;
-            height: 39px;
-            place-items: center;
-            border-radius: 50%;
-            background: var(--lime);
-            color: var(--green);
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+            margin-top: 24px;
         }
-        .fair-icon svg { width: 19px; height: 19px; }
-        .fair-play strong { display: block; margin-bottom: 3px; font-family: var(--font-display); font-size: 14px; }
-        .fair-play p { margin: 0; color: var(--muted); font-size: 11px; }
-        .fair-play > a {
-            flex: 0 0 auto;
-            padding: 10px 14px;
-            border: 1px solid #c9cdc3;
-            border-radius: 999px;
-            font-size: 11px;
-            font-weight: 700;
-            text-decoration: none;
+        article {
+            padding: 16px;
+            border-radius: 8px;
+            background: white;
         }
-        .footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            padding-block: 21px 29px;
-            border-top: 1px solid var(--line);
-            color: var(--muted);
-            font-size: 10px;
+        article img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
         }
-        .footer p { margin: 0; }
-        .footer a { color: var(--green); font-weight: 700; text-decoration: none; }
-
-        @media (max-width: 800px) {
-            .shell { width: min(100% - 42px, 600px); }
-            .topbar { height: 72px; }
-            .nav { gap: 16px; }
-            .nav a { font-size: 11px; }
-            .hero { grid-template-columns: 1fr; gap: 34px; padding-block: 54px 51px; }
-            .hero-visual { min-height: 340px; }
-            .stats { grid-template-columns: repeat(2, 1fr); row-gap: 22px; }
-            .stat:nth-child(3) { padding-left: 0; border-left: 0; }
-            .rules-section { padding-block: 67px 71px; }
-            .rule-grid { grid-template-columns: repeat(2, 1fr); }
-            .offside { grid-template-columns: 1fr; }
-            .offside-copy { padding: 38px 30px 28px; }
-            .offside-visual { min-height: 260px; }
-            .offside-visual::after { background: linear-gradient(180deg, #173c2b 0%, transparent 55%); }
-            .fair-play { margin-bottom: 59px; }
+        footer {
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid #ccc;
+            text-align: center;
         }
-        @media (max-width: 520px) {
-            .shell { width: calc(100% - 36px); }
-            .nav { gap: 13px; }
-            .nav a { font-size: 10px; }
-            .nav .nav-cta { padding: 9px 11px; }
-            h1 { font-size: 56px; }
-            .hero-copy { font-size: 14px; }
-            .hero-visual { min-height: 285px; border-bottom-right-radius: 66px; }
-            .section-heading { align-items: start; flex-direction: column; gap: 10px; }
-            .section-heading > p { max-width: 100%; }
-            .rule-grid { grid-template-columns: 1fr; }
-            .rule-card { min-height: auto; }
-            .rule-image { height: 190px; }
-            .offside-copy { padding-inline: 23px; }
-            .fair-play { align-items: start; flex-direction: column; padding: 20px; }
-            .footer { align-items: start; flex-direction: column; gap: 8px; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        @media (max-width: 500px) {
+            body { padding: 16px; }
         }
     </style>
 </head>
 <body>
-    <header class="shell topbar">
-        <a class="brand" href="#" aria-label="El juego en claro, inicio">
-            <span class="brand-mark" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                    <circle cx="12" cy="12" r="9"></circle><path d="m12 7-3 2 1 4h4l1-4-3-2Zm-3 2-4-1m5 5-2 4m7-4 3 3m-2-8 4 1"></path>
-                </svg>
-            </span>
-            EL JUEGO EN CLARO
-        </a>
-        <nav class="nav" aria-label="Navegación principal">
-            <a href="#reglas">Las reglas</a>
-            <a href="#fuera-de-juego">Fuera de juego</a>
-            <a class="nav-cta" href="#juego">Empezar a leer <span aria-hidden="true">↗</span></a>
-        </nav>
+    <header>
+        <h1>Reglas básicas del fútbol</h1>
+        <p>Una guía sencilla para entender cómo se juega.</p>
+        <img class="hero-image"
+             src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"
+             alt="Un partido de fútbol en un estadio">
     </header>
 
     <main>
-        <section class="shell hero" id="juego">
-            <div>
-                <span class="eyebrow">La guía para entender el juego</span>
-                <h1>El fútbol,<br><span>sin vueltas.</span></h1>
-                <p class="hero-copy">Noventa minutos, dos equipos y unas cuantas reglas que lo hacen apasionante. Aquí te contamos lo esencial, claro y al grano.</p>
-                <a class="hero-link" href="#reglas">Descubre las reglas
-                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-                </a>
-            </div>
-            <div class="hero-visual">
-                <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Partido de fútbol en un estadio lleno de aficionados">
-                <div class="photo-note">
-                    <div><strong>Un juego, once contra once.</strong><span>Todo empieza con el silbato.</span></div>
-                    <span class="photo-index">01 / 06</span>
-                </div>
-            </div>
+        <h2>¿Cómo se juega?</h2>
+        <p>Dos equipos intentan marcar goles en la portería contraria. Gana el equipo que marca más goles.</p>
+
+        <section class="rules" aria-label="Reglas principales">
+            <article>
+                <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&amp;fit=crop&amp;w=700&amp;q=80"
+                     alt="Futbolistas jugando en equipo">
+                <h3>Los equipos</h3>
+                <p>Juegan dos equipos de hasta 11 jugadores cada uno, incluido el portero.</p>
+            </article>
+            <article>
+                <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&amp;fit=crop&amp;w=700&amp;q=80"
+                     alt="Cancha de fútbol">
+                <h3>El tiempo</h3>
+                <p>El partido dura 90 minutos: dos tiempos de 45 minutos, con un descanso.</p>
+            </article>
+            <article>
+                <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&amp;fit=crop&amp;w=700&amp;q=80"
+                     alt="Balón de fútbol sobre el césped">
+                <h3>Faltas y tarjetas</h3>
+                <p>Empujar o hacer una zancadilla puede ser falta. La amarilla es una advertencia; la roja expulsa al jugador.</p>
+            </article>
         </section>
 
-        <section class="shell stats" aria-label="Datos básicos del partido">
-            <div class="stat"><strong>11</strong><span>jugadores por equipo</span></div>
-            <div class="stat"><strong>90′</strong><span>minutos de juego</span></div>
-            <div class="stat"><strong>2</strong><span>tiempos de 45 minutos</span></div>
-            <div class="stat"><strong>1</strong><span>balón en juego</span></div>
-        </section>
-
-        <section class="shell rules-section" id="reglas">
-            <div class="section-heading">
-                <div><span class="eyebrow">Lo que tienes que saber</span><h2>Las reglas del juego</h2></div>
-                <p>Un resumen sencillo de las normas que mantienen el partido justo, fluido y emocionante.</p>
-            </div>
-            <div class="rule-grid">
-                <article class="rule-card">
-                    <div class="rule-image">
-                        <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Jugadores disputando el balón en la cancha">
-                        <span class="rule-number">01 — EL PARTIDO</span>
-                    </div>
-                    <div class="rule-text"><h3>Dos equipos, un objetivo</h3><p>Juegan dos equipos de hasta 11 futbolistas, incluido el portero. Gana quien marque más goles en dos tiempos de 45 minutos.</p></div>
-                </article>
-                <article class="rule-card">
-                    <div class="rule-image">
-                        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Vista amplia de una cancha de fútbol">
-                        <span class="rule-number">02 — EL CAMPO</span>
-                    </div>
-                    <div class="rule-text"><h3>La cancha y el balón</h3><p>El balón debe cruzar por completo la línea de meta para que haya gol. Si sale de la cancha, el juego se reanuda con un saque.</p></div>
-                </article>
-                <article class="rule-card">
-                    <div class="rule-image">
-                        <img src="https://images.unsplash.com/photo-1553778263-73a83bab9b0c?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Árbitro de fútbol dirigiendo un encuentro">
-                        <span class="rule-number">03 — EL ÁRBITRO</span>
-                    </div>
-                    <div class="rule-text"><h3>Quien cuida el juego</h3><p>El árbitro hace cumplir las reglas, señala las faltas y controla el tiempo. Sus decisiones mantienen el partido seguro y justo.</p></div>
-                </article>
-                <article class="rule-card">
-                    <div class="rule-image">
-                        <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Balón de fútbol sobre el césped">
-                        <span class="rule-number">04 — LAS FALTAS</span>
-                    </div>
-                    <div class="rule-text"><h3>Jugar limpio importa</h3><p>Empujar, sujetar o hacer una zancadilla puede ser falta. Según la infracción, se concede un tiro libre o un penalti.</p></div>
-                </article>
-                <article class="rule-card">
-                    <div class="rule-image">
-                        <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Aficionados siguiendo un partido de fútbol">
-                        <span class="rule-number">05 — LAS TARJETAS</span>
-                    </div>
-                    <div class="rule-text"><h3>Amarilla o roja</h3><p>La amarilla es una advertencia. La roja expulsa al jugador; dos amarillas en el mismo partido también significan roja.</p></div>
-                </article>
-                <article class="rule-card">
-                    <div class="rule-image">
-                        <img src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Balón preparado para un saque de esquina">
-                        <span class="rule-number">06 — REANUDAR</span>
-                    </div>
-                    <div class="rule-text"><h3>El balón vuelve al juego</h3><p>Hay saque de banda si sale por un lateral, saque de meta si cruza la línea de fondo tras tocar al atacante, y córner si la toca el defensor.</p></div>
-                </article>
-            </div>
-        </section>
-
-        <section class="shell offside" id="fuera-de-juego">
-            <div class="offside-copy">
-                <span class="eyebrow">La regla que genera conversación</span>
-                <h2>¿Qué es el fuera de juego?</h2>
-                <p>Estar adelantado no basta para cometer infracción. En el momento en que un compañero juega el balón, el atacante debe estar habilitado por el balón o por al menos dos rivales. Solo se sanciona si participa activamente en la jugada.</p>
-            </div>
-            <div class="offside-visual" role="img" aria-label="Ilustración de una línea defensiva y un atacante adelantado">
-                <img src="https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="">
-                <div class="field-diagram" aria-hidden="true"><span class="field-line"></span><span class="field-dot"></span></div>
-            </div>
-        </section>
-
-        <aside class="shell fair-play">
-            <div>
-                <span class="fair-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-8-4.4-8-11V5l8-3 8 3v5c0 6.6-8 11-8 11Z"></path><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg>
-                </span>
-                <div><strong>El espíritu del juego</strong><p>Respeto, juego limpio y diversión: esas también son reglas.</p></div>
-            </div>
-            <a href="https://www.theifab.com/laws/latest/" target="_blank" rel="noopener noreferrer">Consulta las reglas oficiales ↗</a>
-        </aside>
+        <h2>Fuera de juego</h2>
+        <p>Un jugador puede estar en fuera de juego si, cuando un compañero juega el balón, está en campo rival más cerca de la portería que el balón y el penúltimo rival, y participa en la jugada. Estar adelantado por sí solo no es falta.</p>
     </main>
 
-    <footer class="shell footer">
-        <p>Una guía para disfrutar el fútbol con otros ojos.</p>
-        <p>Reglas oficiales: <a href="https://www.theifab.com/laws/latest/" target="_blank" rel="noopener noreferrer">IFAB — Laws of the Game</a></p>
+    <footer>
+        <p>Lo más importante: respetar las reglas y disfrutar del juego.</p>
     </footer>
 </body>
 </html>
